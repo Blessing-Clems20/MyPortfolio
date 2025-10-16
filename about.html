@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Blessing Clement</title>
+    <link rel="stylesheet" href="./assets/style.css"> <!-- existing nav + footer CSS -->
+    <link rel="stylesheet" href="./assets/about.css"> <!-- new about page CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Blessing Clement</a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">&#9776;</label>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li class="dropdown">
+                    <a href="./projects/project.html">Projects ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="projects/naijahouses.html">Naijahouses</a></li>
+                        <li><a href="projects/mls.html">MLS Properties</a></li>
+                        <li><a href="projects/mls.html">Afritailore</a></li>
+                        <li><a href="projects/articles.html">Articles</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-container">
+            <!-- Left Side: Image + Socials -->
+            <div class="about-img">
+                <img src="./Image/Ble.jpg" alt="Blessing Clement">
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/blessingclement" target="_blank"><i
+                            class="fa fa-linkedin"></i></a>
+                    <a href="https://twitter.com/" target="_blank"><i class="fa fa-twitter"></i></a>
+                    <a href="https://github.com/blessingclement" target="_blank"><i class="fa fa-github"></i></a>
+                    <a href="https://facebook.com/" target="_blank"><i class="fa fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <!-- Right Side: Auto Slider -->
+            <div class="about-slider">
+                <div class="slide active">
+                    <h1>About Me</h1>
+                    <p>
+                        Hello! I’m <strong>Blessing Clement</strong>, a Nigerian IT Specialist and Digital Creative
+                        passionate about blending <b>technology, design, and innovation</b> to create impactful
+                        solutions.
+                        My career spans across <b>web development, IT support, social media management,
+                        digital branding, and content creation</b>.
+                    </p>
+
+                </div>
+
+                <div class="slide">
+                    <h2>My Journey</h2>
+                    <p>
+                        I began my professional journey with a passion for technology and a curiosity for how digital tools can transform lives and businesses. Over time, I have worked on projects that cut across multiple industries:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Real Estate (Naijahouses):</strong> Improved the user experience for property agents 
+                            by implementing systems that filtered serious clients, reducing time wasted on fake leads.
+                        </li>
+                        <li>
+                            <strong>E-Commerce (WordPress, Shopify & Afritailore):</strong> Built and optimized online stores, 
+                            integrating SEO tools, product listings, and branding to help businesses grow their online presence.
+                        </li>
+                        <li>
+                            <strong>Social Media Management:</strong> Managed brand pages, created engaging content, 
+                            and developed strategies that improved both visibility and engagement.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="slide">
+                    <h2>What I Do Best</h2>
+                    <p>
+                        I enjoy working at the intersection of technology and creativity. Here are some of my strongest skills:
+                    </p>
+                    <ul>
+                        <li><b>IT Support & Systems Management</b> – troubleshooting, deploying hardware, and network management.</li>
+                        <li><b>Website Development & Optimization</b> – building and managing websites with WordPress, Shopify, and custom solutions.</li>
+                        <li><b>Social Media Management & Content Strategy</b> – creating content calendars, managing brand voices, and growing communities online.</li>
+                        <li><b>Graphic Design & Video Editing</b> – using tools like Photoshop, Canva, and Premiere Pro to deliver engaging content.</li>
+                        <li><b>Business Branding & Growth Strategy</b> – helping startups and brands shape their digital presence for growth.</li>
+                    
+                    </ul>
+                </div>
+
+                <div class="slide">
+                    <h2>My Philosophy</h2>
+                    <p>
+                        I believe technology should empower people and businesses. For me, every project is an opportunity 
+                        to solve a problem, inspire growth, and create something that makes life easier for the people who use it.
+                    </p>
+                </div>
+
+                <div class="slide">
+                    <h2>Beyond Work</h2>
+                    <p>
+                        Outside of work, I love exploring new tech tools, learning emerging digital trends, and creating 
+                        educational content to help everyday Nigerians gain practical tech knowledge. 
+                        I’m also passionate about supporting creative projects, fashion, and storytelling that inspire innovation.
+                    </p>
+                </div>
+
+                <!-- Slider Controls -->
+                <div class="slider-controls">
+                    <button id="prevBtn">❮ Prev</button>
+                    <button id="playPauseBtn">⏸ Pause</button>
+                    <button id="nextBtn">Next ❯</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 Blessing Clement | Built with ❤️ and GitHub Pages</p>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let current = 0;
+        let autoPlay = true;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) slide.classList.add('active');
+            });
+        }
+
+        function nextSlide() {
+            current = (current + 1) % slides.length;
+            showSlide(current);
+        }
+
+        function prevSlide() {
+            current = (current - 1 + slides.length) % slides.length;
+            showSlide(current);
+        }
+
+        function startAuto() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopAuto() {
+            clearInterval(slideInterval);
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            nextSlide();
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            prevSlide();
+        });
+
+        document.getElementById('playPauseBtn').addEventListener('click', (e) => {
+            if (autoPlay) {
+                stopAuto();
+                e.target.textContent = "▶ Play";
+            } else {
+                startAuto();
+                e.target.textContent = "⏸ Pause";
+            }
+            autoPlay = !autoPlay;
+        });
+
+        // Initialize
+        showSlide(current);
+        startAuto();
+    </script>
+
+
+
+</body>
+
+</html>

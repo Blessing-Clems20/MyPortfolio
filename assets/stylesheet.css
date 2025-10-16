@@ -1,0 +1,125 @@
+/* ==== GLOBAL RESET ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  background: #0a192f;
+  color: #333;
+}
+
+/* ==== PROJECT SECTION ==== */
+.project-detail {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(129, 223, 207, 0.1);
+}
+
+.project-detail h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #222;
+  border-left: 5px solid #112240;
+  padding-left: 0.5rem;
+}
+
+.project-img {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-card {
+  background: rgba(44, 78, 88, 0.1);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(8, 253, 212, 0.1);
+  transition: transform 0.2s ease;
+  overflow: hidden;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+/* Lists */
+.project-detail ul {
+  margin: 1rem 0 1.5rem 1.5rem;
+}
+
+.project-detail li {
+  margin-bottom: 0.5rem;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background-color: #64ffda;  /* Bright teal background */
+  color: #112240;             /* Dark navy text for better contrast */
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  border: none;               /* In case it's a <button> */
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #f9f9f9;  /* Lighter background on hover */
+  transform: translateY(-2px);
+  color: #112240;             /* Keep text dark and visible */
+}
+
+/* ==== FOOTER ==== */
+.footer {
+  text-align: center;
+  background: #222;
+  color: #aaa;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: #ff9800;
+  text-decoration: none;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 768px) {
+  .menu {
+    display: none;
+    flex-direction: column;
+    background: #222;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 200px;
+    border-radius: 8px;
+    padding: 1rem;
+  }
+
+  #menu-toggle:checked + .menu-icon + .menu {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+    color: #fff;
+  }
+}
